@@ -1,0 +1,33 @@
+<div class="login-container">
+  <form class="login-form" (ngSubmit)="onSubmit()">
+    <h1>Connexion</h1>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <label for="username">Utilisateur</label>
+    <input
+      id="username"
+      name="username"
+      type="text"
+      autocomplete="username"
+      [(ngModel)]="username"
+      required
+    />
+
+    <label for="password">Mot de passe</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      autocomplete="current-password"
+      [(ngModel)]="password"
+      required
+    />
+
+    <button type="submit" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Connexion...' : 'Se connecter' }}
+    </button>
+  </form>
+</div>
